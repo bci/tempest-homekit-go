@@ -1,0 +1,33 @@
+// markdownlint settings for Kent's repos, read by markdownlint-cli2 and the VS Code extension.
+// Template: templates/.markdownlint.jsonc in bci/claude-config. Copy it to a repo's root.
+//
+// Kent's rule (2026-11-02): never ignore a lint warning, fix it. So every rule stays on except
+// where a repo uses a format on purpose; each exception says which format and why. Anything the
+// linter reports with this file in place is a real warning, to be fixed.
+{
+  // Prose wraps at 100 columns, as in claude-config itself. Tables, code blocks and headings are
+  // exempt: a table row, a command or a heading cannot be wrapped without breaking it, and an
+  // ISSUES.md or WORKLOG.md heading states its subject in one line by rule.
+  "MD013": { "line_length": 100, "tables": false, "code_blocks": false, "headings": false },
+
+  // A heading may repeat under different parents: every project in projects.md has its own
+  // "### Tasks", and a worklog day can have its own "Worth remembering". Two siblings with the
+  // same text are still reported.
+  "MD024": { "siblings_only": true },
+
+  // A managed CLAUDE.md is two documents in one file: the shared BCI block and the repo's own
+  // project contract, each with its own top-level heading.
+  "MD025": false,
+
+  // Ordered-list numbers may carry on across a break (open questions 44, 45 … after a nested
+  // list): they are ids that other text and other repos cite, so they never restart at 1.
+  "MD029": false,
+
+  // Bold labels such as **Schedule** and **Contents** are formats the report builders read
+  // (bci-projects build_projects.py). They are labels on a block, not headings.
+  "MD036": false,
+
+  // Emphasis style is not enforced: `_Progress log:_` is read literally by build_projects.py,
+  // while the prose around it uses *asterisks*.
+  "MD049": false
+}
